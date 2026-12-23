@@ -56,7 +56,10 @@ app.post("/api/screenshot", async (req, res) => {
 
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
 
-app.listen(PORT, () => console.log(`Web to PNG is running at http://localhost:${PORT}`));
+// app.listen(PORT, () => console.log(`Web to PNG is running at http://localhost:${PORT}`));
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Web to PNG is running on port ${PORT}`);
+});
 
 process.on("SIGINT", async () => {
   if (browserPromise) {

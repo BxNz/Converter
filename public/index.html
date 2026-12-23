@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="แปลงเว็บไซต์และรูปภาพ WEBP เป็น PNG ได้ง่าย ๆ">
+  <title>Web to PNG Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">▧</span> Convert<span>PNG</span></a>
+    <span class="top-note">ฟรี · ใช้งานง่าย · ไม่ต้องสมัครสมาชิก</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> ONLINE IMAGE CONVERTER</div>
+      <h1>แปลงทุกอย่างเป็น <span>PNG</span></h1>
+      <p>แคปหน้าเว็บไซต์หรือแปลงรูป WEBP เป็น PNG ได้ในที่เดียว</p>
+    </section>
+
+    <section class="workspace">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="website" role="tab" aria-selected="true">▣ เว็บไซต์เป็น PNG</button>
+        <button class="tab" data-tab="webp" role="tab" aria-selected="false">▧ WEBP เป็น PNG</button>
+      </div>
+
+      <div class="panel active" id="website-panel">
+        <div class="section-heading">
+          <div><h2>Website URL to PNG</h2><p>ใส่ลิงก์เว็บไซต์ที่ต้องการจับภาพ</p></div>
+          <span class="format-pill">URL → PNG</span>
+        </div>
+        <form id="url-form">
+          <label for="website-url">Website URL</label>
+          <div class="url-input">
+            <span>🌐</span>
+            <input id="website-url" type="url" placeholder="https://example.com" required>
+          </div>
+          <div class="options">
+            <div class="option">
+              <label for="width">ความกว้างภาพ</label>
+              <select id="width">
+                <option value="1280">1280 px — Laptop</option>
+                <option value="1440" selected>1440 px — Desktop</option>
+                <option value="1920">1920 px — Full HD</option>
+                <option value="390">390 px — Mobile</option>
+                <option value="768">768 px — Tablet</option>
+              </select>
+            </div>
+            <label class="check-option"><input type="checkbox" id="full-page" checked> จับภาพทั้งหน้าเว็บไซต์</label>
+          </div>
+          <button class="primary-btn" id="capture-btn" type="submit"><span>▣</span> Convert Website to PNG</button>
+        </form>
+        <div class="notice">ⓘ การแปลง URL ทำงานผ่านเซิร์ฟเวอร์ของเว็บไซต์นี้ บางเว็บไซต์อาจป้องกันระบบจับภาพ</div>
+      </div>
+
+      <div class="panel" id="webp-panel">
+        <div class="section-heading">
+          <div><h2>WEBP to PNG</h2><p>อัปโหลดรูปภาพ WEBP ที่ต้องการแปลง</p></div>
+          <span class="format-pill">WEBP → PNG</span>
+        </div>
+        <input type="file" id="webp-file" accept="image/webp,.webp" hidden>
+        <label class="dropzone" id="dropzone" for="webp-file">
+          <span class="upload-icon">↑</span>
+          <strong>คลิกเพื่อเลือกไฟล์ หรือลากไฟล์มาวางที่นี่</strong>
+          <span>รองรับไฟล์ .webp</span>
+        </label>
+        <div id="webp-preview" class="preview hidden">
+          <img id="webp-image" alt="ตัวอย่างรูป WEBP">
+          <div class="file-info"><strong id="file-name"></strong><span id="file-size"></span></div>
+          <button class="primary-btn" id="convert-webp" type="button">แปลงเป็น PNG และดาวน์โหลด</button>
+          <button class="text-btn" id="remove-file" type="button">เลือกไฟล์อื่น</button>
+        </div>
+        <div class="notice">ⓘ การแปลง WEBP ทำในเบราว์เซอร์ของคุณ ไฟล์ไม่ถูกอัปโหลดไปยังเซิร์ฟเวอร์</div>
+      </div>
+    </section>
+
+    <section class="result hidden" id="result">
+      <div class="result-head"><div><h2>ผลลัพธ์</h2><p id="result-caption">ไฟล์ PNG พร้อมดาวน์โหลดแล้ว</p></div><span class="success">✓ สำเร็จ</span></div>
+      <img id="result-image" alt="ภาพผลลัพธ์ PNG">
+      <a class="download-btn" id="download-result" download="converted.png">↓ ดาวน์โหลด PNG</a>
+    </section>
+
+    <div class="loading hidden" id="loading"><div class="spinner"></div><strong>กำลังแปลงไฟล์...</strong><span>กรุณารอสักครู่</span></div>
+    <div class="error hidden" id="error" role="alert"></div>
+
+    <section class="features">
+      <div><span>01</span><strong>ใช้งานง่าย</strong><p>ไม่ต้องมีความรู้ด้านเทคนิค</p></div>
+      <div><span>02</span><strong>รองรับหลายขนาด</strong><p>เลือกขนาดภาพตามต้องการ</p></div>
+      <div><span>03</span><strong>ดาวน์โหลดทันที</strong><p>บันทึกเป็นไฟล์ PNG ได้เลย</p></div>
+    </section>
+  </main>
+  <footer>© 2026 ConvertPNG · Simple image conversion tool</footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -18,6 +18,15 @@ npm start
 
 เปิด http://localhost:3000
 
+## Run with Docker
+
+```bash
+docker build -t web-to-png-converter .
+docker run --rm -p 3000:3000 web-to-png-converter
+```
+
+เปิด http://localhost:3000
+
 ## หมายเหตุ
 - การจับภาพ Website URL ทำงานบน backend จึงต้องรัน Node.js server
 - WEBP → PNG ทำงานใน browser
